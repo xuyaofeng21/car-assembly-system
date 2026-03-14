@@ -1,0 +1,239 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+:root {
+  --bg-page: #f5f6f7;
+  --bg-panel: #ffffff;
+  --bg-sidebar: #fafbfc;
+  --bg-hover: #f2f3f5;
+  --bg-brand-soft: #edf3ff;
+  --text-primary: #1f2329;
+  --text-secondary: #4e5969;
+  --text-muted: #8f959e;
+  --line-soft: #e5e6eb;
+  --brand: #3370ff;
+  --brand-hover: #245bdb;
+  --success-bg: #e6ffeb;
+  --success-text: #2f9e44;
+  --processing-bg: #e1f0ff;
+  --processing-text: #3370ff;
+  --warn-bg: #fff7e6;
+  --warn-text: #d48806;
+  --danger-bg: #ffecec;
+  --danger-text: #d64545;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --shadow-card: 0 8px 20px rgba(31, 35, 41, 0.05);
+  --shadow-hover: 0 10px 24px rgba(31, 35, 41, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  font-family: 'Inter', 'Noto Sans SC', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: 'Inter', 'Noto Sans SC', 'Segoe UI', sans-serif;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 36px;
+}
+
+h2 {
+  font-size: 22px;
+  line-height: 30px;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.page-shell,
+.dashboard,
+.orders-page,
+.tasks-page,
+.process-templates-page,
+.resources-page,
+.stations-page,
+.statistics-page {
+  animation: page-enter 180ms ease-out;
+}
+
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-card,
+.orders-page > .el-card,
+.tasks-page > .el-card,
+.process-templates-page > .el-card,
+.resources-page > .el-card,
+.stations-page > .el-card,
+.statistics-page > .el-card,
+.dashboard .el-card {
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.orders-page > .el-card:hover,
+.tasks-page > .el-card:hover,
+.process-templates-page > .el-card:hover,
+.resources-page > .el-card:hover,
+.stations-page > .el-card:hover,
+.statistics-page > .el-card:hover,
+.dashboard .el-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.search-form {
+  margin-bottom: 16px;
+  padding: 12px 14px 2px;
+  border-radius: var(--radius-sm);
+  background: #fafbfc;
+}
+
+.pagination-container {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+}
+
+.card-header > span,
+.card-header > h3 {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.empty-text {
+  padding: 14px 8px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.metric-value,
+.stat-value,
+.order-no,
+.progress-meta,
+.chart-value {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  letter-spacing: 0.1px;
+}
+
+.status-chip-success {
+  color: var(--success-text);
+  background: var(--success-bg);
+  border: none;
+}
+
+.status-chip-processing {
+  color: var(--processing-text);
+  background: var(--processing-bg);
+  border: none;
+}
+
+.status-chip-warn {
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border: none;
+}
+
+.status-chip-danger {
+  color: var(--danger-text);
+  background: var(--danger-bg);
+  border: none;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .page-container {
+    padding: 12px;
+  }
+
+  .dashboard .chart-row .el-col,
+  .dashboard .alert-row .el-col {
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .page-shell {
+    gap: 12px;
+  }
+
+  .card-header {
+    min-height: 34px;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-form {
+    padding: 10px 10px 0;
+  }
+
+  .search-form .el-form-item {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .el-dialog {
+    width: 92vw !important;
+    max-width: 92vw !important;
+    margin-top: 8vh !important;
+  }
+}
